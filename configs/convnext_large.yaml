@@ -1,0 +1,33 @@
+model:
+  backbone: convnext_large.fb_in22k_ft_in1k_384
+  pretrained: true
+  img_size: 384
+  num_classes: 630
+  drop_path_rate: 0.2
+  use_arcface: false
+
+train:
+  epochs: 40
+  batch_size: 32          # ~22GB VRAM with 384px; reduce to 16 if OOM
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  mixup_alpha: 0.4
+  cutmix_alpha: 1.0
+  label_smoothing: 0.1
+  loss: label_smoothing
+  val_split: 0.1
+  weighted_sampler: true
+  patience: 10
+  seed: 42
+
+augmentation:
+  rand_augment_n: 2
+  rand_augment_m: 9
+  random_grayscale_p: 0.2
+  random_erasing_p: 0.3
+  hflip_p: 0.5
+
+inference:
+  tta_n: 5
+  batch_size: 64

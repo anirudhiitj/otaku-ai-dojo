@@ -1,0 +1,33 @@
+model:
+  backbone: vit_large_patch16_384
+  pretrained: true
+  img_size: 384
+  num_classes: 630
+  drop_path_rate: 0.1
+  use_arcface: false
+
+train:
+  epochs: 35
+  batch_size: 16          # ViT-L is memory hungry at 384px
+  lr: 1.0e-4              # ViT benefits from smaller LR
+  weight_decay: 5.0e-2
+  warmup_epochs: 10       # ViT needs longer warmup
+  mixup_alpha: 0.4
+  cutmix_alpha: 1.0
+  label_smoothing: 0.1
+  loss: label_smoothing
+  val_split: 0.1
+  weighted_sampler: true
+  patience: 10
+  seed: 123
+
+augmentation:
+  rand_augment_n: 2
+  rand_augment_m: 9
+  random_grayscale_p: 0.2
+  random_erasing_p: 0.3
+  hflip_p: 0.5
+
+inference:
+  tta_n: 5
+  batch_size: 32
